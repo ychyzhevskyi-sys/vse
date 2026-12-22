@@ -1,0 +1,321 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Місто крізь час</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #101b32;
+    color: white;
+    text-align: center;
+}
+
+header {
+    padding: 35px 15px;
+    background: linear-gradient(120deg, #172c50, #376b91);
+}
+
+header h1 {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+header p {
+    color: #d8eaff;
+    font-size: 18px;
+}
+
+.menu {
+    padding: 25px;
+}
+
+button {
+    padding: 15px 30px;
+    margin: 10px;
+    border: none;
+    border-radius: 30px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+.old-btn {
+    background: #bd8049;
+    color: white;
+}
+
+.new-btn {
+    background: #2796dc;
+    color: white;
+}
+
+.city {
+    display: none;
+    width: 90%;
+    max-width: 1000px;
+    margin: 20px auto;
+    border-radius: 20px;
+    overflow: hidden;
+    min-height: 430px;
+    position: relative;
+    padding: 20px;
+    box-shadow: 0 0 30px #0008;
+}
+
+.city.active {
+    display: block;
+    animation: appear 0.8s;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* СТАРОВИННЕ МІСТО */
+
+.old {
+    background: linear-gradient(#edb76d 0%, #f7d9a1 65%, #a87948 65%);
+    color: #59351f;
+}
+
+.old h2 {
+    font-size: 30px;
+    margin: 15px;
+}
+
+.castle {
+    font-size: 115px;
+    margin-top: 20px;
+    animation: float 3s infinite ease-in-out;
+}
+
+.houses {
+    font-size: 55px;
+    margin: 20px;
+}
+
+.road {
+    background: #755239;
+    padding: 20px;
+    margin-top: 25px;
+    font-size: 35px;
+}
+
+@keyframes float {
+    50% { transform: translateY(-10px); }
+}
+
+/* СУЧАСНЕ МІСТО */
+
+.modern {
+    background: linear-gradient(#071d48 0%, #236b9c 70%, #28394a 70%);
+    color: white;
+}
+
+.modern h2 {
+    font-size: 30px;
+    margin: 15px;
+}
+
+.buildings {
+    display: flex;
+    justify-content: center;
+    align-items: end;
+    gap: 12px;
+    height: 260px;
+    margin-top: 20px;
+}
+
+.building {
+    background: linear-gradient(90deg, #263d60, #579ac5);
+    border: 2px solid #86c9ef;
+    width: 85px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: start;
+    gap: 9px;
+    padding: 12px 5px;
+    box-shadow: 0 0 15px #6dcfff55;
+}
+
+.building span {
+    width: 15px;
+    height: 20px;
+    background: #ffe99b;
+    border-radius: 2px;
+    box-shadow: 0 0 8px #ffe99b;
+}
+
+.road-modern {
+    background: #202a37;
+    padding: 15px;
+    font-size: 35px;
+}
+
+.info {
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 25px;
+    background: #1b2d49;
+    border-radius: 20px;
+    line-height: 1.8;
+}
+
+footer {
+    padding: 25px;
+    background: #0b1426;
+    color: #9db4cf;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🌍 МІСТО КРІЗЬ ЧАС</h1>
+    <p>Подорож від стародавніх вулиць до сучасних мегаполісів</p>
+</header>
+
+<div class="menu">
+    <h2>Оберіть свою епоху</h2>
+    <button class="old-btn" onclick="showCity('old')">
+        🏰 Місто минулого
+    </button>
+
+    <button class="new-btn" onclick="showCity('modern')">
+        🏙️ Сучасне місто
+    </button>
+</div>
+
+<!-- МІСТО МИНУЛОГО -->
+
+<section class="city old" id="old">
+    <h2>🏰 МІСТО МИНУЛОГО</h2>
+
+    <p>Ласкаво просимо у середньовіччя!</p>
+
+    <div class="castle">🏰</div>
+
+    <div class="houses">
+        🏠 🏡 🏠 🏡 🏠
+    </div>
+
+    <div class="road">
+        🐎 🛒 🐎
+    </div>
+
+    <p style="margin-top:20px;">
+        Час замків, лицарів та старовинних доріг.
+    </p>
+</section>
+
+<!-- СУЧАСНЕ МІСТО -->
+
+<section class="city modern" id="modern">
+    <h2>🏙️ СУЧАСНЕ МІСТО</h2>
+
+    <p>Ласкаво просимо у світ технологій!</p>
+
+    <div class="buildings">
+
+        <div class="building" style="height:150px">
+            <span></span><span></span>
+            <span></span><span></span>
+            <span></span><span></span>
+        </div>
+
+        <div class="building" style="height:220px">
+            <span></span><span></span>
+            <span></span><span></span>
+            <span></span><span></span>
+            <span></span><span></span>
+        </div>
+
+        <div class="building" style="height:180px">
+            <span></span><span></span>
+            <span></span><span></span>
+            <span></span><span></span>
+        </div>
+
+        <div class="building" style="height:260px">
+            <span></span><span></span>
+            <span></span><span></span>
+            <span></span><span></span>
+            <span></span><span></span>
+            <span></span><span></span>
+        </div>
+
+        <div class="building" style="height:170px">
+            <span></span><span></span>
+            <span></span><span></span>
+            <span></span><span></span>
+        </div>
+
+    </div>
+
+    <div class="road-modern">
+        🚗 🚕 🚙
+    </div>
+
+    <p style="margin-top:20px;">
+        Час хмарочосів, автомобілів та інновацій.
+    </p>
+</section>
+
+<div class="info">
+    <h2>📖 Цікаві факти</h2>
+    <p>
+        У минулому люди пересувалися пішки,
+        верхи на конях або возами.
+    </p>
+    <p>
+        Сьогодні ми маємо автомобілі,
+        швидкісні потяги та літаки.
+    </p>
+    <p>
+        Міста змінюються, але їхня історія
+        залишається важливою для майбутніх поколінь!
+    </p>
+</div>
+
+<footer>
+    <p>🌆 Проєкт «Місто крізь час» | Створено за допомогою HTML, CSS та JavaScript</p>
+    <p>© 2026</p>
+</footer>
+
+<script>
+function showCity(city) {
+    document.querySelectorAll('.city').forEach(element => {
+        element.classList.remove('active');
+    });
+
+    document.getElementById(city).classList.add('active');
+}
+</script>
+
+</body>
+</html>
